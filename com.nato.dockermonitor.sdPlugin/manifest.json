@@ -1,0 +1,45 @@
+{
+    "Name": "Docker Monitor",
+    "Description": "Monitor Docker containers via SSH",
+    "Author": "Nato",
+    "Version": "1.0",
+    "Icon": "icon",
+    "Category": "DevOps",
+    "CategoryIcon": "icon",
+    "CodePath": "dockermonitor",
+    "CodePathLin": "dockermonitor",
+    "SDKVersion": 2,
+    "OS": [
+        {
+            "Platform": "linux"
+        },
+        {
+            "Platform": "windows"
+        },
+        {
+            "Platform": "mac"
+        }
+    ],
+    "Software": {
+        "MinimumVersion": "4.1"
+    },
+    "Actions": [
+        {
+            "Icon": "icon",
+            "Name": "Docker Status",
+            "PropertyInspectorPath": "propertyInspector/docker-settings.html",
+            "States": [
+                {
+                    "TitleAlignment": "middle",
+                    "FontSize": 16,
+                    "ShowTitle": false
+                }
+            ],
+            "Controllers": ["Keypad"],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Show Docker Container Status",
+            "UUID": "com.nato.dockermonitor.action"
+        }
+    ],
+    "UUID": "com.nato.dockermonitor.sdPlugin"
+}

@@ -1,0 +1,19 @@
+# Packaged plugin file
+com.nato.dockermonitor.streamDeckPlugin
+
+# Environment files (NEVER commit these - contain server IPs/credentials)
+.env
+*.env
+!.env.example
+
+# Compiled binary
+dockermonitor
+com.nato.dockermonitor.sdPlugin/dockermonitor
+
+# Debug files
+debug-*.png
+*.log
+
+# Temporary files
+*~
+.DS_Store

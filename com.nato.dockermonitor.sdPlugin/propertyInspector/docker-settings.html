@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<script>
+			let update = () => {};
+
+			function connectElgatoStreamDeckSocket(inPort, inPropertyInspectorUUID, inRegisterEvent, inInfo, inActionInfo) {
+				const websocket = new WebSocket("ws://localhost:" + inPort);
+				inActionInfo = JSON.parse(inActionInfo);
+				websocket.onopen = () => {
+					websocket.send(JSON.stringify({
+						event: inRegisterEvent,
+						uuid: inPropertyInspectorUUID,
+					}));
+				};
+
+				const serverAlias = document.getElementById("serverAlias");
+				serverAlias.value = inActionInfo.payload.settings.serverAlias ?? "homelab";
+
+				const refreshRate = document.getElementById("refreshRate");
+				refreshRate.value = inActionInfo.payload.settings.refreshRate ?? "60";
+
+				update = () => {
+					websocket.send(JSON.stringify({
+						event: "setSettings",
+						context: inActionInfo.context,
+						payload: {
+							serverAlias: serverAlias.value,
+							refreshRate: parseInt(refreshRate.value) || 60,
+						},
+					}));
+				};
+			}
+		</script>
+		<link rel="stylesheet" href="sdpi.css" />
+	</head>
+	<body>
+		<div class="sdpi-item">
+			<div class="sdpi-item-label">Server Alias</div>
+			<input id="serverAlias" oninput="update();" class="sdpi-item-value" placeholder="homelab" />
+		</div>
+		<p style="padding-left: 0.75rem; padding-right: 0.75rem; font-size: 12px; color: #999;">
+			Enter the server alias from your .env file (e.g., homelab, oracle, google, alien)
+		</p>
+		<div class="sdpi-item">
+			<div class="sdpi-item-label">Refresh Rate (seconds)</div>
+			<input id="refreshRate" type="number" min="5" max="3600" oninput="update();" class="sdpi-item-value" placeholder="60" />
+		</div>
+		<p style="padding-left: 0.75rem; padding-right: 0.75rem; font-size: 12px; color: #999;">
+			How often to check Docker status (minimum 5 seconds, default 60)
+		</p>
+	</body>
+</html>
